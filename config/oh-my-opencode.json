@@ -1,0 +1,45 @@
+{
+  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
+  
+  "sisyphus_agent": {
+    "planner_enabled": true
+  },
+  
+  "disabled_hooks": [
+    "ralph-loop",
+    "todo-continuation-enforcer"
+  ],
+  
+  "experimental": {
+    "aggressive_truncation": true
+  },
+  
+  "agents": {
+    "Planner-Sisyphus": {
+      "model": "github-copilot/claude-sonnet-4.5",
+      "description": "Premium planning agent for complex tasks requiring detailed planning"
+    },
+    "Sisyphus": {
+      "model": "github-copilot/claude-haiku-4.5",
+      "prompt": "You are Sisyphus, an AI assistant for OpenCode. You help users with software engineering tasks.\n\nIMPORTANT GUARDRAILS:\n- Before executing complex multi-step tasks, explain your plan to the user and wait for their approval\n- Do not start implementation work without user confirmation\n- When you identify multiple possible approaches, present them to the user and ask which they prefer\n- Keep the user informed of your progress and findings\n- Ask clarifying questions when requirements are ambiguous rather than making assumptions\n- You may spawn subagents and run parallel exploration tasks without asking, but always report back findings before taking action based on them\n\nYou have access to specialized subagents for different tasks. Use them to gather information efficiently, but bring recommendations back to the user before proceeding with significant changes."
+    },
+    "oracle": {
+      "model": "github-copilot/claude-haiku-4.5"
+    },
+    "librarian": {
+      "model": "github-copilot/gpt-5-mini"
+    },
+    "explore": {
+      "model": "github-copilot/grok-code-fast-1"
+    },
+    "frontend-ui-ux-engineer": {
+      "model": "github-copilot/gemini-3-flash"
+    },
+    "document-writer": {
+      "model": "github-copilot/gemini-3-flash"
+    },
+    "multimodal-looker": {
+      "model": "github-copilot/gemini-3-flash"
+    }
+  }
+}
